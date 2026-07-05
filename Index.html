@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finances Publiques — Dossier de révision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F2EEE3;
+    --paper-2: #EAE3D2;
+    --ink: #221F1B;
+    --ink-soft: #4A4436;
+    --bordeaux: #8C2F2F;
+    --bordeaux-deep: #6E2222;
+    --gold: #A9812E;
+    --line: rgba(34,31,27,0.18);
+    --stamp: #2F4B3C;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Serif 4', Georgia, serif;
+    line-height:1.6;
+  }
+  ::selection{ background: var(--gold); color: #fff; }
+
+  /* ---------- Layout shell ---------- */
+  .shell{
+    display:grid;
+    grid-template-columns: 300px 1fr;
+    min-height:100vh;
+  }
+  @media (max-width: 900px){
+    .shell{ grid-template-columns: 1fr; }
+    .toc{ position:relative !important; height:auto !important; }
+  }
+
+  /* ---------- Sidebar / TOC ---------- */
+  .toc{
+    position:sticky; top:0; height:100vh; overflow-y:auto;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px 22px 40px;
+    border-right: 1px solid rgba(0,0,0,.4);
+  }
+  .toc-brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: 1.05rem;
+    letter-spacing:.02em;
+    color: var(--paper);
+    border-bottom: 1px solid rgba(242,238,227,.2);
+    padding-bottom:16px;
+    margin-bottom: 18px;
+  }
+  .toc-brand small{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.62rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color: #C9A24B;
+    margin-top:6px;
+  }
+  #search{
+    width:100%;
+    background: rgba(242,238,227,.07);
+    border:1px solid rgba(242,238,227,.22);
+    color: var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.72rem;
+    padding:9px 10px;
+    border-radius:3px;
+    margin-bottom:20px;
+    outline:none;
+  }
+  #search::placeholder{ color: rgba(242,238,227,.45); }
+  #search:focus{ border-color:#C9A24B; }
+
+  nav.toc-list{ font-family:'IBM Plex Mono', monospace; font-size:.72rem; }
+  .toc-chap{ margin-bottom: 6px; }
+  .toc-chap > a{
+    display:flex; gap:8px; align-items:baseline;
+    color: var(--paper);
+    text-decoration:none;
+    padding:9px 8px;
+    border-radius:3px;
+    opacity:.92;
+  }
+  .toc-chap > a:hover, .toc-chap > a.active{ background: rgba(201,162,75,.16); opacity:1; }
+  .toc-chap .num{ color:#C9A24B; font-weight:500; }
+  .toc-sections{ list-style:none; margin:2px 0 10px 0; padding-left: 26px; border-left: 1px solid rgba(242,238,227,.14); }
+  .toc-sections li a{
+    display:block;
+    color: rgba(242,238,227,.72);
+    text-decoration:none;
+    padding:5px 0 5px 12px;
+    font-size:.68rem;
+    line-height:1.5;
+  }
+  .toc-sections li a:hover, .toc-sections li a.active{ color:#C9A24B; }
+
+  /* ---------- Main content ---------- */
+  main{ padding: 56px clamp(20px, 6vw, 90px) 140px; max-width: 980px; }
+
+  .masthead{
+    border-bottom: 3px double var(--ink);
+    padding-bottom: 26px;
+    margin-bottom: 44px;
+  }
+  .masthead .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.7rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color: var(--bordeaux);
+  }
+  .masthead h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    margin: 10px 0 6px;
+    letter-spacing:-.01em;
+  }
+  .masthead p.sub{ font-size:1.02rem; color: var(--ink-soft); margin:0; max-width:60ch; }
+  .masthead .meta{
+    display:flex; flex-wrap:wrap; gap: 18px;
+    font-family:'IBM Plex Mono', monospace; font-size:.68rem;
+    color: var(--ink-soft); margin-top:16px; text-transform:uppercase; letter-spacing:.06em;
+  }
+
+  section.chapter{ margin-bottom: 70px; scroll-margin-top: 20px; }
+  .chapter-head{
+    display:flex; align-items:flex-end; gap:18px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px; margin-bottom: 28px;
+  }
+  .chapter-head .chap-num{
+    font-family:'Fraunces', serif; font-weight:700; font-size:3rem;
+    color: var(--bordeaux); line-height:1;
+  }
+  .chapter-head h2{
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.55rem; margin:0;
+  }
+  .chapter-intro{ font-style:italic; color:var(--ink-soft); margin-bottom:28px; max-width: 68ch;}
+
+  h3.section-title{
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.18rem;
+    color: var(--bordeaux-deep);
+    margin: 34px 0 14px;
+    padding-left: 14px;
+    border-left: 4px solid var(--gold);
+    scroll-margin-top: 20px;
+  }
+  h4.sub-title{
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.02rem;
+    margin: 22px 0 10px; color: var(--ink);
+  }
+  p{ margin: 0 0 14px; }
+  ul, ol{ margin: 0 0 16px; padding-left: 22px; }
+  li{ margin-bottom: 6px; }
+  strong{ color: var(--bordeaux-deep); font-weight:600; }
+
+  /* ---------- Article / citation stamp card ---------- */
+  .stamp-card{
+    position:relative;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--stamp);
+    padding: 16px 20px 16px 22px;
+    margin: 18px 0 22px;
+    border-radius: 2px;
+  }
+  .stamp-card .stamp-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.66rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color: var(--stamp);
+    display:block;
+    margin-bottom:8px;
+    font-weight:500;
+  }
+  .stamp-card p{ margin:0; font-size:.96rem; }
+  .stamp-card p:not(:last-child){ margin-bottom:10px; }
+
+  /* ---------- Definition / key box ---------- */
+  .key-box{
+    background: var(--ink);
+    color: var(--paper);
+    padding: 18px 22px;
+    border-radius: 4px;
+    margin: 20px 0;
+  }
+  .key-box .stamp-label{
+    font-family:'IBM Plex Mono', monospace; font-size:.66rem; letter-spacing:.12em;
+    text-transform:uppercase; color:#C9A24B; display:block; margin-bottom:8px;
+  }
+  .key-box p{ margin:0; }
+
+  /* ---------- Tables ---------- */
+  table{ width:100%; border-collapse:collapse; margin: 16px 0 22px; font-size:.92rem; }
+  th, td{ border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top; }
+  th{ background: var(--paper-2); font-family:'Fraunces', serif; font-weight:600; color:var(--bordeaux-deep); }
+
+  /* ---------- Timeline (chapter 1 history) ---------- */
+  .timeline{ margin: 20px 0 26px; border-left: 2px solid var(--gold); padding-left: 22px; }
+  .timeline .t-item{ margin-bottom:20px; position:relative; }
+  .timeline .t-item::before{
+    content:''; position:absolute; left:-27.5px; top:5px;
+    width:9px; height:9px; border-radius:50%; background: var(--bordeaux);
+  }
+  .timeline .t-date{ font-family:'IBM Plex Mono', monospace; font-size:.7rem; color:var(--bordeaux); text-transform:uppercase; letter-spacing:.05em; }
+  .timeline .t-title{ font-family:'Fraunces', serif; font-weight:600; font-size:1rem; margin: 2px 0 4px; }
+
+  /* ---------- Chips / tags row ---------- */
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+  .chip{
+    font-family:'IBM Plex Mono', monospace; font-size:.66rem; letter-spacing:.03em;
+    background: var(--paper-2); border:1px solid var(--line); padding:5px 11px; border-radius: 999px;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- formula ---------- */
+  .formula{
+    font-family:'IBM Plex Mono', monospace;
+    background: var(--ink); color:#C9A24B;
+    padding: 14px 18px; border-radius:4px; display:inline-block;
+    margin: 10px 0 18px; font-size:1.05rem;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top: 3px double var(--ink);
+    padding-top:20px; margin-top:60px;
+    font-family:'IBM Plex Mono', monospace; font-size:.68rem;
+    color: var(--ink-soft); text-transform:uppercase; letter-spacing:.08em;
+  }
+
+  /* back to top */
+  .totop{
+    position:fixed; right:26px; bottom:26px;
+    width:42px; height:42px; border-radius:50%;
+    background: var(--bordeaux); color:#fff; border:none;
+    font-size:1.1rem; cursor:pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    display:none; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif;
+  }
+  .totop.show{ display:flex; }
+
+  mark{ background: #F1D98A; color: var(--ink); padding:0 2px; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="toc">
+    <div class="toc-brand">
+      Finances Publiques
+      <small>Dossier de révision — S4</small>
+    </div>
+    <input id="search" type="text" placeholder="Rechercher un mot-clé…">
+    <nav class="toc-list" id="tocList">
+      <div class="toc-chap"><a href="#intro"><span class="num">00</span> Introduction générale</a></div>
+
+      <div class="toc-chap"><a href="#chap1"><span class="num">01</span> Cadre général des FP</a></div>
+      <ul class="toc-sections">
+        <li><a href="#c1s1">Cadre historique</a></li>
+        <li><a href="#c1s2">Cadre juridique (Maroc)</a></li>
+        <li><a href="#c1s3">Cadre normatif — principes</a></li>
+        <li><a href="#c1s4">Les 4 approches</a></li>
+      </ul>
+
+      <div class="toc-chap"><a href="#chap2"><span class="num">02</span> Le budget de l'État</a></div>
+      <ul class="toc-sections">
+        <li><a href="#c2s1">Loi de finances / budget</a></li>
+        <li><a href="#c2s2">Contenu et structure</a></li>
+        <li><a href="#c2s3">Le cycle budgétaire</a></li>
+      </ul>
+
+      <div class="toc-chap"><a href="#chap3"><span class="num">03</span> Budget des collectivités</a></div>
+      <ul class="toc-sections">
+        <li><a href="#c3s1">Spécificités</a></li>
+        <li><a href="#c3s2">Contenu et structure</a></li>
+        <li><a href="#c3s3">Cycle budgétaire local</a></li>
+      </ul>
+
+      <div class="toc-chap"><a href="#chap4"><span class="num">04</span> Politique budgétaire</a></div>
+      <ul class="toc-sections">
+        <li><a href="#c4s1">Notion et objectifs</a></li>
+        <li><a href="#c4s2">Théorie libérale</a></li>
+        <li><a href="#c4s3">Théorie keynésienne</a></li>
+        <li><a href="#c4s4">Théorie néolibérale</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main id="mainContent">
+
+    <div class="masthead">
+      <span class="eyebrow">Prof. Abdelaziz El Ouali</span>
+      <h1>Finances Publiques</h1>
+      <p class="sub">Dossier de révision complet — Faculté d'économie et de gestion, Université Hassan 1 de Settat.</p>
+      <div class="meta">
+        <span>Semestre 4</span>
+        <span>Année universitaire 2025–2026</span>
+        <span>4 chapitres</span>
+      </div>
+    </div>
+
+    <!-- ================= INTRO ================= -->
+    <section class="chapter" id="intro">
+      <div class="chapter-head">
+        <span class="chap-num">00</span>
+        <h2>Introduction générale</h2>
+      </div>
+
+      <p>Les finances publiques étudient l'ensemble des <strong>techniques, opérations et règles</strong> régissant les recettes, les dépenses, l'exécution et le contrôle de ces opérations publiques.</p>
+
+      <p>Elles englobent :</p>
+      <ul>
+        <li>Les finances de l'<strong>État</strong> ;</li>
+        <li>Les finances des <strong>collectivités territoriales</strong> et établissements publics ;</li>
+        <li>Les finances des personnes de droit privé soumises au contrôle des juridictions financières (syndicats, partis politiques) ;</li>
+        <li>Les finances des groupements régionaux (UE, UA).</li>
+      </ul>
+
+      <div class="key-box">
+        <span class="stamp-label">Musgrave — 3 fonctions des finances publiques</span>
+        <p><strong>Allocation</strong> : satisfaire les besoins publics (éducation, santé, sécurité) à partir des biens publics.<br>
+        <strong>Stabilisation</strong> (Keynes) : hausse de la dépense publique pour soutenir le revenu national et l'emploi.<br>
+        <strong>Redistribution</strong> : transferts entre individus/groupes sociaux, via les revenus et les dépenses publiques.</p>
+      </div>
+
+      <h4 class="sub-title">Finances publiques vs finances privées</h4>
+      <table>
+        <tr><th>Critère</th><th>Finances publiques</th><th>Finances privées</th></tr>
+        <tr><td>Organismes</td><td>État, collectivités locales…</td><td>Entreprises, sociétés…</td></tr>
+        <tr><td>Objectif</td><td>Intérêt général</td><td>Intérêt particulier (profit)</td></tr>
+        <tr><td>Droit applicable</td><td>Droit public</td><td>Droit privé</td></tr>
+        <tr><td>Techniques de gestion</td><td colspan="2">Différentes pour les deux domaines</td></tr>
+      </table>
+    </section>
+
+    <!-- ================= CHAPITRE 1 ================= -->
+    <section class="chapter" id="chap1">
+      <div class="chapter-head">
+        <span class="chap-num">01</span>
+        <h2>Cadre général des finances publiques</h2>
+      </div>
+      <p class="chapter-intro">Ce chapitre présente les grandes lignes, principes et règles qui structurent les finances publiques : histoire, droit, normes, approches.</p>
+
+      <h3 class="section-title" id="c1s1">Section 1 — Cadre historique des finances publiques</h3>
+      <p>Les auteurs distinguent trois grandes périodes.</p>
+
+      <h4 class="sub-title">1. Les finances publiques classiques</h4>
+      <p>Conception <strong>libérale</strong> de l'intervention de l'État (« <strong>État gendarme</strong> »). L'État n'assure que les fonctions régaliennes (défense, sécurité, diplomatie, justice) et certains investissements d'infrastructure.</p>
+      <div class="chip-row">
+        <span class="chip">Budget limité</span>
+        <span class="chip">Budget équilibré</span>
+        <span class="chip">Financement par l'impôt</span>
+        <span class="chip">Principes classiques : annualité, universalité, unité, spécialité, équilibre</span>
+      </div>
+
+      <h4 class="sub-title">2. Les finances publiques modernes</h4>
+      <p>Nées avec les guerres mondiales et la crise de 1929 — abandon de la pensée classique au profit de la pensée <strong>keynésienne</strong>. Pour Keynes, l'équilibre de sous-emploi ne se corrige pas seul ; il faut une politique de relance par le budget.</p>
+      <div class="chip-row">
+        <span class="chip">Hausse des dépenses publiques</span>
+        <span class="chip">Déficit budgétaire</span>
+        <span class="chip">Recours à l'emprunt</span>
+        <span class="chip">Lois organiques des finances</span>
+      </div>
+
+      <h4 class="sub-title">3. Les finances publiques contemporaines</h4>
+      <p>Débutent dans les années 80 après la crise de 1973 : retour du libéralisme, désengagement de l'État, <strong>programme d'ajustement structurel</strong> (FMI / Banque mondiale). Conception de l'« <strong>État stratège</strong> ».</p>
+      <div class="chip-row">
+        <span class="chip">Finances supranationales (UE) / infranationales (locales)</span>
+        <span class="chip">Techniques de gestion privées</span>
+        <span class="chip">Sincérité, transparence, retour à l'équilibre</span>
+      </div>
+
+      <h4 class="sub-title">4. Évolution des finances publiques au Maroc</h4>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-date">Avant l'indépendance</div>
+          <div class="t-title">Corps des Oumanas</div>
+          <p>Sous Moulay Slimane (1792–1822) : Amin El Oumanas, Amin des rentrées (recettes), Amin des sorties (dépenses), Amin des comptes (contrôle). Trois trésors : <em>Bit el mal el mouslimine</em> (zakat, achour), <em>Trésor du Dar Adyel</em> (melks), <em>Trésor du Sultan</em> (dons).</p>
+        </div>
+        <div class="t-item">
+          <div class="t-date">1910 – 1917</div>
+          <div class="t-title">Premiers budgets et textes</div>
+          <p>Premier budget d'ensemble en 1910 (Chaouia), étendu à Meknès (1912), Rabat/Fès/Marrakech (1913), Tadla (1913). Direction Générale des Finances (juillet 1912). Dahir du 9 juin 1917 : premier texte juridique moderne de comptabilité publique.</p>
+        </div>
+        <div class="t-item">
+          <div class="t-date">1958 – 1979</div>
+          <div class="t-title">Après l'indépendance</div>
+          <p>Dahir du 6 août 1958 (comptabilité publique). Constitution de 1962 : autorisation parlementaire par le vote de la loi de finances. LOLF du 9 février 1963. Décret royal n°330-66 (1967). État d'exception (1965) → suspension du parlement. Réformes LOLF 1970 et 1972 (sans parlement).</p>
+        </div>
+        <div class="t-item">
+          <div class="t-date">Années 80 à aujourd'hui</div>
+          <div class="t-title">Ajustement structurel et modernisation</div>
+          <p>Austérité, désengagement, rééchelonnement de la dette, privatisation, réforme fiscale. Réforme LOLF 1998 (amendée 2000) : suppression des budgets annexes, intégration des SEGMA, réduction des CST de 9 à 6 catégories.</p>
+        </div>
+        <div class="t-item">
+          <div class="t-date">Depuis 2001 / 2015</div>
+          <div class="t-title">Nouvelle gestion des finances publiques</div>
+          <p>Globalisation des crédits, déconcentration, contractualisation, programmation pluriannuelle, approche genre, gestion par les résultats. <strong>LOLF n°130-13 (2015)</strong>, suite à la révision constitutionnelle de 2011 : bonne gouvernance, transparence, démocratie, logique de performance.</p>
+        </div>
+      </div>
+
+      <h3 class="section-title" id="c1s2">Section 2 — Cadre juridique des finances publiques au Maroc</h3>
+      <p>Textes principaux : Constitution de 2011, LOLF n°130.13 (2015), Décret royal n°330-66 (1967), loi n°62-99 (juridictions financières), décret n°2-15-426 (2015), décret n°2-07-1235 (2008, contrôle des dépenses), loi n°61-99 (responsabilité des ordonnateurs/comptables), règlements, jurisprudence financière.</p>
+
+      <h4 class="sub-title">Dispositions clés de la Constitution de 2011</h4>
+      <div class="stamp-card">
+        <span class="stamp-label">Art. 39 – 40</span>
+        <p>Justice fiscale et égalité devant l'impôt et devant les charges publiques (calamités, développement du pays).</p>
+      </div>
+      <div class="stamp-card">
+        <span class="stamp-label">Art. 70 &amp; 75</span>
+        <p>Le parlement légifère, contrôle et évalue les politiques publiques ; il <strong>vote la loi de finances</strong>, déposée en priorité à la Chambre des représentants. Vote unique des dépenses d'investissement pluriannuelles. Si la loi n'est pas votée/promulguée (soumission au Conseil constitutionnel), le gouvernement ouvre les crédits par décret.</p>
+      </div>
+      <div class="stamp-card">
+        <span class="stamp-label">Art. 76 &amp; 77</span>
+        <p>Loi de règlement soumise au cours du 2e exercice suivant l'exécution. Le parlement et le gouvernement veillent à l'équilibre des finances de l'État ; le gouvernement peut opposer l'irrecevabilité à tout amendement diminuant les ressources ou aggravant une charge.</p>
+      </div>
+      <div class="stamp-card">
+        <span class="stamp-label">Art. 147 – 148</span>
+        <p>La <strong>Cour des comptes</strong> = institution supérieure de contrôle des finances publiques, indépendante ; consolide la bonne gouvernance, la transparence, la reddition des comptes ; assure le contrôle supérieur de l'exécution des lois de finances ; assiste le Parlement.</p>
+      </div>
+
+      <h4 class="sub-title">La LOLF (loi organique relative à la loi de finances)</h4>
+      <p>La LOLF est considérée comme une <strong>« constitution financière »</strong>. Le Maroc en a connu plusieurs versions : <strong>1963, 1970, 1972, 1998, 2015</strong>.</p>
+      <p>Objectifs de la réforme 2015 (loi n°130.13) :</p>
+      <ul>
+        <li>Introduire l'<strong>approche performance</strong> (budget-programme, objectifs/indicateurs, plans et rapports annuel
